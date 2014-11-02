@@ -1,4 +1,4 @@
-# Build your own Selenium test suite on top selenium-tinafw
+# Build your own Selenium test suite on top of selenium-tinafw
 
 
 ## Preliminaries
