@@ -1,4 +1,4 @@
-# Build your own Selenium test suite on top of selenium-tinafw
+# Tutorial: build your own Selenium test suite on top of selenium-tinafw
 
 
 ## Preliminaries
@@ -16,7 +16,7 @@ Then, update the POM  as follows:
 		<dependency>
 			<groupId>me.alb-i986.selenium</groupId>
 			<artifactId>selenium-tinafw</artifactId>
-			<version>0.2-SNAPSHOT</version>
+			<version>0.2.2-SNAPSHOT</version>
 		</dependency>
 	</dependencies>
 	
@@ -39,7 +39,7 @@ First of all we recommend to create the following directory structure aka packag
 
 - tests
 - domain
-- pages
+- ui
 - utils
 
 
