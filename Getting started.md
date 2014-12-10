@@ -37,10 +37,10 @@ Then, update the POM  as follows:
 ### Package layout
 First of all we recommend to create the following directory structure aka package layout:
 
+- config
 - tests
 - domain
 - ui
-- utils
 
 
 ### Configuration
@@ -49,7 +49,7 @@ The framework can be configured in two non-exclusive ways:
 - config files (`config.default.properties`, `config.custom.properties`)
 
 A system property takes precedence over what is specified in the config files.
-For more info, please see [PropertyLoader](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/utils/PropertyLoader.java).
+For more info, please see [Config](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/config/Config.java).
 
 Copy [config.default.properties](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/resources/config.default.properties) to your project, under `src/test/resources`, and configure it as per your needs. You should also add it to your VCS.
 Besides, you can have another config file, which you must name `config.custom.properties`, supposed _not_ to be versioned,
@@ -85,26 +85,27 @@ public class MyPage extends MyBasePage {
 }
 ```
 
-### Extend TinafwPropLoader
-If you need extra config properties, you should also extend TinafwPropLoader,
+### Extend Config
+If you need extra config properties, you should also extend the static class [Config](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/config/Config.java),
 and define a static method for each of your custom configurable properties.
 
 ```
-public class MyPropLoader extends TinafwPropLoader {
+public class MyPropLoader extends Config {
 	
 	public static final String NAMESPACE = "my.namespace";
+	private static final String PREFIX = NAMESPACE + ".";
+	public static final String PROP1 = PREFIX + "prop1";
+	public static final String PROP2 = PREFIX + "prop2";
+
 
 	public static String getMyProp1() {
-		return getMyConfig("prop1");
+		return getRequiredProperty(PROP1);
 	}
 	
 	public static String[] getMyProp2() {
-		return PropertiesUtils.split(getMyConfig("prop2"));
+		return PropertiesUtils.split(getOptionalProperty(PROP2));
 	}
 
-	private static String getMyConfig(String propName) {
-		return propLoader.getProperty(NAMESPACE, propName);
-	}
 }
 ```
 
@@ -118,7 +119,7 @@ Then, in your classes, whenever you need to load a property, you can call
 
 	MyPropLoader.getMyPropN()
 
-Please also see `TinafwPropLoader`'s javadoc for more details.
+Please see also `Config`'s javadoc for more details.
 
 
 
@@ -148,7 +149,8 @@ new ConfirmDialog(driver, this) // the constructor implicitly waits until the pa
 ```
 
 ```
-public class ConfirmDialog extends BasePage {
+public class ConfirmDialog extends BaseWebPage {
+
 	@FindBy(id = "confirm")
 	private WebElement confirmBtn;
 	
@@ -166,9 +168,13 @@ Please note that `ConfirmDialog#confirm` returns void: in fact, after confirming
 ### Tasks
 
 Each of your custom tasks should extend
-[BaseWebTask](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/tasks/BaseWebTask.java) or
+[BaseWebTask](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/tasks/BaseWebTask.java), or
 [NavigationWebTask](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/tasks/NavigationWebTask.java).
+The latter is for tasks that perform a navigation step, i.e. browsing to some page.
 
+If your SUT provides a login functionality, you should extend
+[ImLoggedInBase](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/tasks/ImLoggedInBase.java)
+and define an implementation for `#loginPageClass`.
 
 
 ### Tests
@@ -176,7 +182,7 @@ Each of your custom tasks should extend
 `selenium-tinafw` fully supports and encourages to use JUnit as the testing framework.
 
 TestNG is not recommended because it encourages bad practices like defining dependencies among tests,
-and also for not being very clean, from a design point of view (in our opinion).
+and also for not being very clean, from a design point of view (in my opinion).
 However, you are free to use whichever you prefer.
 
 If you choose JUnit, you get for free a few nice features:
