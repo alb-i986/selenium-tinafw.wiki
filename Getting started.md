@@ -12,26 +12,26 @@ Then, update the POM  as follows:
 
 ```
 
-	<dependencies>
-		<dependency>
-			<groupId>me.alb-i986.selenium</groupId>
-			<artifactId>selenium-tinafw</artifactId>
-			<version>0.3.2-SNAPSHOT</version>
-		</dependency>
-	</dependencies>
-	
-	<repositories>
-		<repository>
-			<id>snapshots-repo</id>
-			<url>https://oss.sonatype.org/content/repositories/snapshots</url>
-			<releases>
-				<enabled>false</enabled>
-			</releases>
-			<snapshots>
-				<enabled>true</enabled>
-			</snapshots>
-		</repository>
-	</repositories>
+  <dependencies>
+    <dependency>
+      <groupId>me.alb-i986.selenium</groupId>
+      <artifactId>selenium-tinafw</artifactId>
+      <version>0.3.2-SNAPSHOT</version>
+    </dependency>
+  </dependencies>
+  
+  <repositories>
+    <repository>
+      <id>snapshots-repo</id>
+      <url>https://oss.sonatype.org/content/repositories/snapshots</url>
+      <releases>
+        <enabled>false</enabled>
+      </releases>
+      <snapshots>
+        <enabled>true</enabled>
+      </snapshots>
+    </repository>
+  </repositories>
 ```
 
 ### Package layout
@@ -66,22 +66,22 @@ it may turn useful.
 
 ```
 public abstract class MyBasePage extends BasePage {
-	
-	public TopNavBar topNavBar;
-	
-	public MyBasePage(WebDriver driver, Page previous) {
-		super(driver, previous);
-		topNavBar = new TopNavBar(driver, this);
-	}
+  
+  public TopNavBar topNavBar;
+  
+  public MyBasePage(WebDriver driver, Page previous) {
+    super(driver, previous);
+    topNavBar = new TopNavBar(driver, this);
+  }
 }
 
 public class MyPage extends MyBasePage {
-	
-	public MyPage(WebDriver driver, Page previous) {
-		super(driver, previous);
-	}
-	
-	[..]
+  
+  public MyPage(WebDriver driver, Page previous) {
+    super(driver, previous);
+  }
+  
+  [..]
 }
 ```
 
@@ -91,20 +91,27 @@ and define a static method for each of your custom configurable properties.
 
 ```
 public class MyPropLoader extends Config {
-	
-	public static final String NAMESPACE = "my.namespace";
-	private static final String PREFIX = NAMESPACE + ".";
-	public static final String PROP1 = PREFIX + "prop1";
-	public static final String PROP2 = PREFIX + "prop2";
+  
+  public static final String NAMESPACE = "my.namespace";
+  private static final String PREFIX = NAMESPACE + ".";
+  public static final String PROP1 = PREFIX + "prop1";
+  public static final String PROP2 = PREFIX + "prop2";
+  public static final String PROP3 = PREFIX + "prop3";
 
 
-	public static String getMyProp1() {
-		return getRequiredProperty(PROP1);
-	}
-	
-	public static String[] getMyProp2() {
-		return PropertiesUtils.split(getOptionalProperty(PROP2));
-	}
+  public static String getMyProp1(boolean required) {
+    return getProperty(PROP1, required);
+  }
+  
+  public static String[] getMyProp2(boolean required) {
+    String value = getProperty(PROP2, required);
+    return (value == null) ? null : PropertiesUtils.split(value);
+  }
+  
+  public static String[] getMyRequiredProp3() {
+    return PropertiesUtils.split(getRequiredProperty(PROP3));
+  }
+  
 
 }
 ```
@@ -112,12 +119,12 @@ public class MyPropLoader extends Config {
 With this class in place, you can then specify in your config file
 the following properties:
 
-	my.namespace.prop1 = whatever
-	my.namespace.prop2 = value1, value2, value3
+  my.namespace.prop1 = whatever
+  my.namespace.prop2 = value1, value2, value3
 
 Then, in your classes, whenever you need to load a property, you can call
 
-	MyPropLoader.getMyPropN()
+  MyPropLoader.getMyPropN()
 
 Please see also `Config`'s javadoc for more details.
 
@@ -144,21 +151,21 @@ After you click submit, a dialog pops up asking the user to confirm.
 ```
 submitBtn.click() // after submitting, a confirmation dialog will pop up
 new ConfirmDialog(driver, this) // the constructor implicitly waits until the page object is displayed
-	.confirm() // click the 'yes' button 
+  .confirm() // click the 'yes' button 
 ;
 ```
 
 ```
 public class ConfirmDialog extends BaseWebPage {
 
-	@FindBy(id = "confirm")
-	private WebElement confirmBtn;
-	
-	[..]
-	
-	public void confirm() {
-		confirmBtn.click();
-	}
+  @FindBy(id = "confirm")
+  private WebElement confirmBtn;
+  
+  [..]
+  
+  public void confirm() {
+    confirmBtn.click();
+  }
 }
 ```
 
@@ -207,13 +214,13 @@ For each user involved in a test:
 
 You may define all of these steps in a fixture, aka a `Before` method.
 
-	@Override
-	public void before() {
-		user = new User().withBrowserType(browserType);
-		browserManager.registerBrowsers(user.getBrowser());
-		htmlReporter.setBrowser(user.getBrowser());
-		user.openBrowser();
-	}
+  @Override
+  public void before() {
+    user = new User().withBrowserType(browserType);
+    browserManager.registerBrowsers(user.getBrowser());
+    htmlReporter.setBrowser(user.getBrowser());
+    user.openBrowser();
+  }
 
 See also [SampleWebTest](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/sample/tests/SampleWebTest.java).
 
