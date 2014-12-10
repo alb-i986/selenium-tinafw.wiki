@@ -172,8 +172,8 @@ Each of your custom tasks should extend
 [NavigationWebTask](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/tasks/NavigationWebTask.java).
 The latter is for tasks that perform a navigation step, i.e. browsing to some page.
 
-If your SUT provides a login functionality, you should extend
-[ImLoggedInBase](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/tasks/ImLoggedInBase.java)
+If your SUT provides a login functionality, you should define a class `ImLoggedIn`, to extend
+[ImLoggedInBase](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/tasks/ImLoggedInBase.java),
 and define an implementation for `#loginPageClass`.
 
 
