@@ -16,7 +16,7 @@ Then, update the POM  as follows:
 		<dependency>
 			<groupId>me.alb-i986.selenium</groupId>
 			<artifactId>selenium-tinafw</artifactId>
-			<version>0.3-SNAPSHOT</version>
+			<version>0.3.2-SNAPSHOT</version>
 		</dependency>
 	</dependencies>
 	
@@ -217,4 +217,3 @@ We recommend developing
 [outside-in](http://en.wikipedia.org/wiki/Outside%E2%80%93in_software_development).
 That is, start from writing the test method, and let the IDE help you making
 your way through tasks to pages.
-
