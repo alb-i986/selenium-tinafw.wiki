@@ -1,138 +1,33 @@
 # Tutorial: build your own Selenium test suite on top of selenium-tinafw
 
-
-## Preliminaries
-
-
-### Setup a maven project
-
-For example, from eclipse, you may start from `File > New > Other > Maven Project`.
-
-Then, update the POM  as follows:
+## Setup
+Create a maven project by using the published archetype:
 
 ```
-
-  <dependencies>
-    <dependency>
-      <groupId>me.alb-i986.selenium</groupId>
-      <artifactId>selenium-tinafw</artifactId>
-      <version>0.3.2-SNAPSHOT</version>
-    </dependency>
-  </dependencies>
-  
-  <repositories>
-    <repository>
-      <id>snapshots-repo</id>
-      <url>https://oss.sonatype.org/content/repositories/snapshots</url>
-      <releases>
-        <enabled>false</enabled>
-      </releases>
-      <snapshots>
-        <enabled>true</enabled>
-      </snapshots>
-    </repository>
-  </repositories>
+mvn archetype:generate -Dfilter=me.alb-i986.selenium:selenium-tinafw-archetype
 ```
 
-### Package layout
-First of all we recommend to create the following directory structure aka package layout:
+This provides you with a skeleton project, ready to be customised to suit your own SUT.
 
-- config
-- tests
-- domain
-- ui
+Please see also the [README of selenium-tinafw-archetype](https://github.com/alb-i986/selenium-tinafw-archetype).
 
+## Configuration
+Two config files, required by the framework, are provided:
 
-### Configuration
-The framework can be configured in two non-exclusive ways:
-- system property, e.g. `mvn test -Dtinafw.browsers=chrome`
-- config files (`config.default.properties`, `config.custom.properties`)
+- `src/test/resources/config.default.properties`
+- `src/test/resources/config.custom.properties`
 
-A system property takes precedence over what is specified in the config files.
-For more info, please see [Config](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/config/Config.java).
+The properties contained in `config.custom.properties` will override the ones in `config.default.properties`.
+Therefore `config.default.properties` should be added to your VCS, while `config.custom.properties` shouldn't.
 
-Copy [config.default.properties](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/resources/config.default.properties) to your project, under `src/test/resources`, and configure it as per your needs. You should also add it to your VCS.
-Besides, you can have another config file, which you must name `config.custom.properties`, supposed _not_ to be versioned,
-in which you can override any property defined in the defaults file.
+A couple of properties that you may want to amend are:
+
+- `tinafw.base_url`: the base URL of the SUT
+- `tinafw.browsers`: the list of browsers that the tests need to be run on
 
 
-
-### Extend BasePage
-You may want to define your own abstract base page, to be extended by any other
-page object. It allows sharing code among all of your pages. 
-
-Think of it as a hook: it may be empty at first, but one day or another
-it may turn useful.
-
-```
-public abstract class MyBasePage extends BasePage {
-  
-  public TopNavBar topNavBar;
-  
-  public MyBasePage(WebDriver driver, Page previous) {
-    super(driver, previous);
-    topNavBar = new TopNavBar(driver, this);
-  }
-}
-
-public class MyPage extends MyBasePage {
-  
-  public MyPage(WebDriver driver, Page previous) {
-    super(driver, previous);
-  }
-  
-  [..]
-}
-```
-
-### Extend Config
-If you need extra config properties, you should also extend the static class [Config](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/config/Config.java),
-and define a static method for each of your custom configurable properties.
-
-```
-public class MyPropLoader extends Config {
-  
-  public static final String NAMESPACE = "my.namespace";
-  private static final String PREFIX = NAMESPACE + ".";
-  public static final String PROP1 = PREFIX + "prop1";
-  public static final String PROP2 = PREFIX + "prop2";
-  public static final String PROP3 = PREFIX + "prop3";
-
-
-  public static String getMyProp1(boolean required) {
-    return getProperty(PROP1, required);
-  }
-  
-  public static String[] getMyProp2(boolean required) {
-    String value = getProperty(PROP2, required);
-    return (value == null) ? null : PropertiesUtils.split(value);
-  }
-  
-  public static String[] getMyRequiredProp3() {
-    return PropertiesUtils.split(getRequiredProperty(PROP3));
-  }
-  
-
-}
-```
-
-With this class in place, you can then specify in your config file
-the following properties:
-
-    my.namespace.prop1 = whatever
-    my.namespace.prop2 = value1, value2, value3
-
-Then, in your classes, whenever you need to load a property, you can call
-
-    MyPropLoader.getMyPropN()
-
-Please see also `Config`'s javadoc for more details.
-
-
-
-## Develop
-
-Next, it's time to start writing the code specific to your own SUT: page objects, tasks, tests.
+## Customisations
+Now it's time to start writing the code specific to your own SUT: page objects, tasks, tests.
 
 For a start, please see:
  - the sample provided in the [package _sample_](https://github.com/alb-i986/selenium-tinafw/tree/master/src/main/java/me/alb_i986/selenium/tinafw/sample/), containing a small but full working example of use
@@ -173,7 +68,6 @@ Please note that `ConfirmDialog#confirm` returns void: in fact, after confirming
 
 
 ### Tasks
-
 Each of your custom tasks should extend
 [BaseWebTask](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/tasks/BaseWebTask.java), or
 [NavigationWebTask](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/tasks/NavigationWebTask.java).
@@ -185,12 +79,10 @@ and define an implementation for `#loginPageClass`.
 
 
 ### Tests
-
 `selenium-tinafw` fully supports and encourages to use JUnit as the testing framework.
 
 TestNG is not recommended because it encourages bad practices like defining dependencies among tests,
-and also for not being very clean, from a design point of view (in my opinion).
-However, you are free to use whichever you prefer.
+and also for not being very clean, from a design point of view, in my opinion.
 
 If you choose JUnit, you get for free a few nice features:
 - HTML reports with embedded screenshots for each failing test, thanks to
