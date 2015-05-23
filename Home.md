@@ -1,4 +1,5 @@
-# Getting started: build your own Selenium test suite by leveraging selenium-tinafw
+# Getting started
+How to build your own Selenium test suite by leveraging selenium-tinafw.
 
 ## Setup
 Create a maven project by using the published archetype:
