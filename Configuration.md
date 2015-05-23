@@ -5,4 +5,4 @@ There are two non-exclusive ways to configure the framework:
 
 A system property takes precedence over what is specified in the config files.
 
-For more info, please see [Config](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/config/Config.java).
+For more info, please see the javadoc of [Config](http://alb-i986.github.io/selenium-tinafw/javadoc/me/alb_i986/selenium/tinafw/config/Config.html).
