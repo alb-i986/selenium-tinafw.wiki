@@ -1,8 +1,7 @@
-# Getting started
-How to build your own Selenium test suite by leveraging selenium-tinafw.
+In this tutorial, we'll show you how to build your own Selenium test suite by leveraging selenium-tinafw.
 
-## Setup
-Create a maven project by using the published archetype:
+# Setup
+Thanks to [selenium-tinafw-archetype](https://github.com/alb-i986/selenium-tinafw-archetype), it is very easy to get started.
 
 ```
 mvn archetype:generate -Dfilter=me.alb-i986.selenium:selenium-tinafw-archetype
@@ -12,7 +11,7 @@ This provides you with a skeleton project, ready to be customised to suit your o
 
 Please see also the [README of selenium-tinafw-archetype](https://github.com/alb-i986/selenium-tinafw-archetype).
 
-## Configuration
+# Configuration
 Two config files, required by the framework, are provided:
 
 - `src/test/resources/config.default.properties`
@@ -27,7 +26,7 @@ A couple of properties that you may want to amend are:
 - `tinafw.browsers`: the list of browsers that the tests need to be run on
 
 
-## Customisations
+# Customisations
 Now it's time to start writing the code specific to your own SUT: page objects, tasks, tests.
 
 For a start, please see:
@@ -36,7 +35,7 @@ For a start, please see:
 Javadocs can be found at [http://alb-i986.github.io/selenium-tinafw/javadoc/](http://alb-i986.github.io/selenium-tinafw/javadoc/)
 
 
-### Page objects
+## Page objects
 When developing page objects, try to design them with a
 [fluent interface](http://martinfowler.com/bliki/FluentInterface.html)
 in mind, as much as possible.
@@ -68,7 +67,7 @@ public class ConfirmDialog extends BaseWebPage {
 Please note that `ConfirmDialog#confirm` returns void: in fact, after confirming, the dialog closes.
 
 
-### Tasks
+## Tasks
 Each of your custom tasks should extend
 [BaseWebTask](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/tasks/BaseWebTask.java), or
 [NavigationWebTask](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/tasks/NavigationWebTask.java).
@@ -79,7 +78,7 @@ If your SUT provides a login functionality, you should define a class `ImLoggedI
 and define an implementation for `#loginPageClass`.
 
 
-### Tests
+## Tests
 `selenium-tinafw` fully supports and encourages to use JUnit as the testing framework.
 
 TestNG is not recommended because it encourages bad practices like defining dependencies among tests,
@@ -120,7 +119,7 @@ You may define all of these steps in a fixture, aka a `Before` method.
 See also [SampleWebTest](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/sample/tests/SampleWebTest.java).
 
 
-### Final recommendation
+## Final recommendation
 We recommend developing
 [outside-in](http://en.wikipedia.org/wiki/Outside%E2%80%93in_software_development).
 That is, start from writing the test method, and let the IDE help you making
