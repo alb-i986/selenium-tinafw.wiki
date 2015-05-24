@@ -22,14 +22,14 @@ If you do choose JUnit, by extending
 
 ## Writing web tests with JUnit
 
-Extend [JunitWebTest](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/tests/JunitWebTest.java).
+1. Extend [JunitWebTest](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/tests/JunitWebTest.java).
 
-For each user involved in a test:
+2. Initialize the JUnit rules provided. For each user involved in a test:
 
-- set the type of the browser to open: `user.withBrowserType(browserType)`
-- register the browser to BrowserManager: `browserManager.registerBrowsers(browserType)`
-- pass the browser to HtmlReporter: `htmlReporter.setBrowser(browserType)`
+   - set the type of the browser to open: `user.withBrowserType(browserType)`
+   - register the browser to BrowserManager: `browserManager.registerBrowsers(browserType)`
+   - pass the browser to HtmlReporter: `htmlReporter.setBrowser(browserType)`
 
-You may define all of these steps in a fixture, aka a `@Before` method.
+   You may define all of these steps in a fixture, aka a `@Before` method.
 
 See [SampleWebTest](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/sample/tests/SampleWebTest.java) for a concrete example.
