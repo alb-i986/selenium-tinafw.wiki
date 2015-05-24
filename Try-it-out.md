@@ -79,44 +79,7 @@ and define an implementation for `#loginPageClass`.
 
 
 ## Tests
-`selenium-tinafw` fully supports and encourages to use JUnit as the testing framework.
-
-TestNG is not recommended because it encourages bad practices like defining dependencies among tests,
-and also for not being very clean, from a design point of view, in my opinion.
-
-If you choose JUnit, you get for free a few nice features:
-- HTML reports with embedded screenshots for each failing test, thanks to
-  [HtmlReporter](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/tests/rules/HtmlReporter.java)
-- the ability to run each test on many different browsers (or just one)
-  by simply setting the property `tinafw.browsers = chrome, firefox`
-- the ability to retry a failed test for a given number of times (configurable).
-  See [TestRetrier](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/tests/rules/TestRetrier.java)
-- an automatic mechanism for closing browsers as soon as a test finishes,
-  as well as the option to disable such a mechanism by setting a property.
-  See [BrowserManager](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/tests/rules/BrowserManager.java)
-
-Each test class needs to extend
-[JunitWebTest](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/tests/JunitWebTest.java).
-
-For each user involved in a test:
-
-- set the type of the browser to open: `user.withBrowserType(browserType)`
-- register his browser to BrowserManager: `browserManager.registerBrowsers`
-- pass his browser to HtmlReporter: `htmlReporter.setBrowser(user.getBrowser())`
-
-You may define all of these steps in a fixture, aka a `Before` method.
-
-```
-  @Override
-  public void before() {
-    user = new User().withBrowserType(browserType);
-    browserManager.registerBrowsers(user.getBrowser());
-    htmlReporter.setBrowser(user.getBrowser());
-    user.openBrowser();
-  }
-```
-
-See also [SampleWebTest](https://github.com/alb-i986/selenium-tinafw/blob/master/src/main/java/me/alb_i986/selenium/tinafw/sample/tests/SampleWebTest.java).
+See [[Tests]].
 
 
 ## Final recommendation
